@@ -1,0 +1,601 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   GREENLINE 2.4 — CYBER SPORT HUD
+========================================= */
+
+:root {
+  font-family: 'Rajdhani', sans-serif;
+  color: #e8f5fa;
+  background: #10151a;
+
+  --cyan: #00dfff;
+  --cyan-soft: #75edff;
+  --panel: rgba(12, 19, 25, 0.78);
+  --border: rgba(0, 223, 255, 0.25);
+  --muted: #8b9ca6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #10151a;
+  user-select: none;
+}
+
+#app {
+  position: relative;
+  isolation: isolate;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  outline: none;
+}
+
+/* =========================================
+   HUD ROOT
+========================================= */
+
+#game-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Cinematic vignette */
+
+#game-ui::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(4, 10, 15, 0.45),
+      transparent 24%,
+      transparent 70%,
+      rgba(4, 10, 15, 0.55)
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(0, 5, 10, 0.25) 100%
+    );
+  pointer-events: none;
+}
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.top-hud {
+  position: absolute;
+  top: 30px;
+  left: 42px;
+  right: 42px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #f1f7fa;
+
+  text-shadow:
+    0 0 15px rgba(0, 223, 255, 0.12);
+}
+
+.brand span {
+  color: var(--cyan);
+}
+
+.brand small {
+  display: block;
+  margin-top: 5px;
+
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--muted);
+}
+
+.world-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 16px;
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d8f8ff;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+
+  animation: statusPulse 1.8s infinite;
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* =========================================
+   CAMERA PANEL
+========================================= */
+
+.camera-panel {
+  position: absolute;
+  top: 125px;
+  left: 42px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 12px 17px;
+
+  min-width: 155px;
+
+  background: var(--panel);
+  border-left: 2px solid var(--cyan);
+  backdrop-filter: blur(12px);
+}
+
+.hud-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.camera-panel strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: var(--cyan);
+}
+
+.camera-panel small {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #8496a0;
+}
+
+/* =========================================
+   SPEEDOMETER
+========================================= */
+
+.speed-panel {
+  position: absolute;
+  right: 42px;
+  bottom: 125px;
+
+  width: 215px;
+  padding: 20px;
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-right: 2px solid var(--cyan);
+
+  backdrop-filter: blur(14px);
+}
+
+.speed-number {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.speed-number span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1;
+
+  color: #f2fbff;
+
+  text-shadow:
+    0 0 18px rgba(0, 223, 255, 0.2);
+}
+
+.speed-number small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--cyan);
+}
+
+.speed-line {
+  height: 4px;
+  margin-top: 17px;
+
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+#speed-fill {
+  height: 100%;
+  width: 0%;
+
+  background: linear-gradient(
+    90deg,
+    #008da8,
+    #00dfff
+  );
+
+  box-shadow: 0 0 12px var(--cyan);
+  transition: width 0.1s linear;
+}
+
+.gear-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 15px;
+}
+
+.gear-row span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.gear-row strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  color: var(--cyan);
+}
+
+/* =========================================
+   CENTER CROSSHAIR
+========================================= */
+
+.center-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 8px;
+  height: 8px;
+
+  transform: translate(-50%, -50%);
+  opacity: 0.4;
+}
+
+.center-crosshair span {
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid var(--cyan);
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   DRIFT INDICATOR
+========================================= */
+
+.drift-indicator {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+
+  transform: translate(-50%, -50%) scale(0.85);
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 8px;
+
+  color: var(--cyan);
+
+  opacity: 0;
+  text-shadow: 0 0 20px var(--cyan);
+
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.drift-indicator.drifting {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: driftPulse 0.45s infinite alternate;
+}
+
+@keyframes driftPulse {
+  from {
+    text-shadow: 0 0 8px var(--cyan);
+  }
+
+  to {
+    text-shadow:
+      0 0 25px var(--cyan),
+      0 0 45px rgba(0, 223, 255, 0.5);
+  }
+}
+
+/* =========================================
+   BOTTOM HUD
+========================================= */
+
+.bottom-hud {
+  position: absolute;
+  bottom: 26px;
+  left: 42px;
+  right: 42px;
+}
+
+.control-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #9caeb8;
+}
+
+.control-hint span {
+  padding: 5px 8px;
+
+  color: var(--cyan);
+  background: rgba(0, 223, 255, 0.07);
+  border: 1px solid rgba(0, 223, 255, 0.2);
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+}
+
+.hud-footer {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 16px;
+  padding-top: 10px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #82939d;
+}
+
+.hud-footer span {
+  color: #61737d;
+}
+
+/* =========================================
+   AUDIO NOTICE
+========================================= */
+
+.audio-notice {
+  position: absolute;
+  left: 50%;
+  top: 75%;
+
+  transform: translateX(-50%);
+
+  padding: 9px 15px;
+
+  background: rgba(5, 13, 19, 0.82);
+  border: 1px solid var(--border);
+
+  color: var(--cyan);
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+
+  transition: opacity 0.4s ease;
+}
+
+.audio-hidden {
+  opacity: 0;
+}
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+.loading-screen {
+  position: absolute;
+  inset: 0;
+
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #1b2931,
+      #080d12 70%
+    );
+
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+.loading-brand {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(34px, 6vw, 65px);
+  font-weight: 900;
+  letter-spacing: 10px;
+  color: white;
+}
+
+.loading-brand span {
+  color: var(--cyan);
+}
+
+.loading-subtitle {
+  margin-top: 12px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #8499a4;
+}
+
+.loading-bar {
+  width: 210px;
+  height: 3px;
+
+  margin-top: 35px;
+
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.loading-bar div {
+  height: 100%;
+  width: 100%;
+
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
+
+  animation: loadingProgress 1.2s ease-in-out infinite;
+}
+
+.loading-screen small {
+  margin-top: 15px;
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #83949c;
+}
+
+.loading-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes loadingProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .top-hud {
+    top: 17px;
+    left: 17px;
+    right: 17px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .world-status {
+    font-size: 8px;
+    padding: 8px;
+  }
+
+  .camera-panel {
+    top: 95px;
+    left: 17px;
+  }
+
+  .speed-panel {
+    right: 17px;
+    bottom: 115px;
+    width: 160px;
+    padding: 13px;
+  }
+
+  .speed-number span {
+    font-size: 42px;
+  }
+
+  .bottom-hud {
+    left: 17px;
+    right: 17px;
+    bottom: 14px;
+  }
+
+  .control-hint {
+    gap: 6px;
+    font-size: 8px;
+  }
+
+  .control-hint span {
+    font-size: 8px;
+    padding: 4px 5px;
+  }
+
+  .hud-footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .audio-notice {
+    top: 68%;
+    white-space: nowrap;
+  }
+}
